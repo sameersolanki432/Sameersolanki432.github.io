@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creator Ideas Hub</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#0b1020;color:#fff}
+.hero{padding:55px 20px 35px;text-align:center;background:linear-gradient(135deg,#171d3d,#10152b)}
+h1{font-size:38px;margin:0 0 12px}.hero p{color:#c9cde0;font-size:17px}
+.container{max-width:1050px;margin:auto;padding:25px 16px}.search{width:100%;padding:15px 18px;border-radius:14px;border:1px solid #343b62;background:#151b32;color:#fff;font-size:16px;margin-bottom:20px}
+.tabs{display:flex;gap:9px;overflow:auto;padding-bottom:10px}.tab{border:1px solid #3a4268;background:#151b32;color:#ddd;padding:10px 15px;border-radius:30px;cursor:pointer;white-space:nowrap}.tab.active{background:#fff;color:#111}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:15px}.card{background:#151b32;border:1px solid #293151;border-radius:18px;padding:20px;min-height:170px}.emoji{font-size:30px}.card h3{margin:10px 0 8px}.card p{color:#c5c9d8;line-height:1.5;margin:0}.tag{display:inline-block;margin-top:15px;font-size:12px;color:#aeb6ff}
+footer{text-align:center;color:#8e94aa;padding:35px 15px}
+</style>
+</head>
+<body>
+<section class="hero">
+<h1>🚀 Creator Ideas Hub</h1>
+<p>Fresh content ideas for Reels, Shorts, YouTube & social media.</p>
+</section>
+<div class="container">
+<input id="search" class="search" placeholder="🔎 Search ideas...">
+<div class="tabs" id="tabs"></div>
+<div class="grid" id="grid"></div>
+</div>
+<footer>Made for creators • Pick an idea and start creating today.</footer>
+<script>
+const ideas=[
+["🎬","Reels","3 mistakes beginners make in your niche","Reel"],
+["🔥","Reels","Before vs After transformation video","Reel"],
+["🎥","YouTube Shorts","One useful tip in 30 seconds","Short"],
+["💰","Earning","3 ways beginners can earn online","Short"],
+["🤖","AI","Show an AI tool that saves 1 hour of work","Short"],
+["📱","Tech","Hidden phone feature most people don't know","Short"],
+["😂","Comedy","Expectation vs reality of daily life","Reel"],
+["🎭","Storytelling","Tell a surprising real-life story in 45 seconds","Reel"],
+["🧠","Education","Explain a difficult topic like you're talking to a friend","Short"],
+["🛍️","Product","Honest review: 3 pros and 2 cons","Reel"],
+["🎯","Motivation","What I wish I knew before starting","Reel"],
+["👤","Faceless","Top 5 facts with voice-over and stock visuals","Short"],
+["💡","Business","Small business idea under a low budget","Reel"],
+["🍔","Food","Try a local food and rate it honestly","Reel"],
+["📸","Creator Tips","5 hooks that make people stop scrolling","Short"],
+["🎙️","Interview","Ask strangers one interesting question","Reel"],
+["📚","Education","One concept explained with a simple example","Short"],
+["⚡","Viral","Use a trending format with your own niche twist","Reel"],
+["🏆","Challenge","30-day creator challenge: document day 1","Reel"],
+["❤️","Lifestyle","A day in my life, but with one unusual rule","Reel"]
+];
+const cats=["All",...new Set(ideas.map(x=>x[1]))];let active="All";
+const tabs=document.getElementById("tabs"),grid=document.getElementById("grid"),search=document.getElementById("search");
+cats.forEach(c=>{let b=document.createElement("button");b.className="tab"+(c==="All"?" active":"");b.textContent=c;b.onclick=()=>{active=c;document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");render()};tabs.appendChild(b)});
+function render(){let q=search.value.toLowerCase();grid.innerHTML=ideas.filter(x=>(active==="All"||x[1]===active)&&x.join(" ").toLowerCase().includes(q)).map(x=>`<article class="card"><div class="emoji">${x[0]}</div><h3>${x[2]}</h3><p>Category: ${x[1]}</p><span class="tag">#${x[1].replaceAll(" ","")}</span></article>`).join("")}
+search.oninput=render;render();
+</script>
+</body>
+</html>
